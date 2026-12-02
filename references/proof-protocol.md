@@ -38,6 +38,8 @@ For each assumption, record its status:
 
 Represent the proof as dependencies between concrete propositions. A node is closed only by a proof or a verified imported theorem. Flag nodes that are equivalent to the target, stronger than the target, or global compatibility claims hidden behind local constructions.
 
+For each bottleneck record its claim, assumptions, free parameters and upstream dependencies. Mark it **open**, **proved**, **verified import**, **conditional**, or **refuted**. A valid derivation from a still-open premise establishes only a conditional implication. If a premise is refuted, revisit each step that used it. Independently established claims remain available.
+
 ### Approach registry
 
 Use one row per mathematical family, not per wording variant.
@@ -55,6 +57,12 @@ List every external result with its exact statement, source, and hypothesis mapp
 Record tested edge cases and unresolved risks. Include degeneracy, measurability, constants, dependence, optimizer existence, exceptional events, and limit interchanges.
 
 ## 3. Search rounds
+
+### Repair an argument or sharpen a rate
+
+When given a proof with one loose estimate, start with the theorem, the valid preceding steps and the first inequality that loses the required dependence. Derive a replacement bound and substitute it back into the proof, including any tuning choice. Check that the tuning is allowed by the sampling model and parameter regime. Track which powers, logarithms and constants changed and where the new bound holds.
+
+For minimax rates, put the upper and lower bounds in the same loss, parameter class, dimension, regime and probability mode. Identify the term responsible for the gap. On the upper side isolate its source, such as a bias or tail bound. On the lower side check the proposed alternatives belong to the class, achieve the required loss separation and satisfy the testing or indistinguishability constraint. Report any remaining gap, including a logarithmic factor when the target requires it.
 
 ### Seed a genuinely diverse portfolio
 
@@ -127,6 +135,14 @@ Rewrite the final proof as a clean chain from the target assumptions. Do not use
 ## 6. Literature and computation
 
 Use literature to verify theorem status, exact named results, constants, and hypotheses. Prefer primary sources. If the user forbids searching for the exact problem, respect that boundary and search only allowed background. Never suppress known status or claim novelty without evidence.
+
+When a specific missing lemma blocks progress and retrieval is permitted:
+
+1. Write the needed implication, with its inputs, output and allowed parameter dependence. Search for this subclaim using its mathematical objects and hypotheses.
+2. Inspect the result in its source. Record the theorem number or page, its precise conclusion and the substitution for its parameters. For each hypothesis, point to a given assumption or a proved fact. Check that the conclusion supplies exactly what the next step consumes. For example, a bound for a fixed predictor needs a separate argument before it applies to a predictor chosen using the same data.
+3. If an extra hypothesis is needed, record the conditional implication and leave the original obligation open. If a source cannot be inspected, record it as an unverified lead. Try a direct derivation, a different lemma or the strongest justified partial claim when retrieval is unavailable or prohibited.
+
+Scale the work to the gap. Start with the implicated inequality or citation. Broaden the search only when it identifies a new mechanism or a failure affecting other steps. End a search that keeps returning the same incompatible hypotheses and record the mismatch for the next route.
 
 Use symbolic or numerical tools to test identities, optimize candidate constants, enumerate finite cases, or find counterexamples. Record precision, parameter ranges, and whether the result is diagnostic or certifying. Universal or infinite-domain claims still require analytic proof unless a formal exhaustive certificate covers the entire domain.
 

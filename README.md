@@ -12,7 +12,8 @@ A reusable Codex skill for rigorous theorem development in statistics, machine l
 
 - 固定原命题的量词、假设、概率模式和常数依赖，逐项记录证明义务。
 - 探索机制不同的证明路线，并主动寻找反例。
-- 在运行环境允许时分派有明确边界的子任务；否则按顺序完成独立检查。
+- 审查时固定草稿版本，让独立审查者定位有问题的步骤和受影响的结论。只有一个上下文时，将检查标为自查。
+- 检索引理前先写出缺少的数学结论。在引用处核对原文、参数替换和每项假设，尤其注意数据依赖和概率模式。
 - 在合并引理前核对假设、零测集、滤过、常数和极限顺序。
 - 明确区分完整证明、反证、条件证明和部分结果，不把数值验证或未解决的归约当成证明。
 
@@ -41,9 +42,9 @@ git clone https://github.com/zdacongming-glitch/prove-stat-ml-probability-theore
 提供完整命题、已知假设、允许引用的结果，以及希望得到的结论。
 
 ```text
-请使用 $prove-stat-ml-probability-theorems 证明下面的定理。
-先明确所有假设和量词，检查命题是否成立，再给出证明并做对抗审查。
-定理：……
+请使用 $prove-stat-ml-probability-theorems 判断下面的命题在给定假设下是否成立。
+给出证明、满足全部假设的反例，或精确指出还有哪一步没有解决。
+命题：……
 ```
 
 ```text
@@ -54,16 +55,17 @@ git clone https://github.com/zdacongming-glitch/prove-stat-ml-probability-theore
 ```
 
 ```text
-请使用 $prove-stat-ml-probability-theorems 判断下面的概率论命题是否正确。
-尝试不同证明路线，优先检验边界情形和最弱允许分布。
-命题：……
+请使用 $prove-stat-ml-probability-theorems 检查这个上界中的对数因子能否去掉。
+从风险分解中找出引入该因子的步骤。若使用更强的集中不等式，
+给出出处，并说明它如何处理用同一批数据选出的估计量。
+原命题与推导：……
 ```
 
 ## 文件说明
 
 | 文件 | 作用 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | 触发描述、执行约束、八步工作流及结果分类 |
+| [SKILL.md](SKILL.md) | 按已知定理、待判定命题、审稿和局部改进选择证明流程 |
 | [agents/openai.yaml](agents/openai.yaml) | Codex 显示名称、简短描述和默认调用提示 |
 | [references/proof-protocol.md](references/proof-protocol.md) | 假设台账、证明义务、路线登记、综合与退出条件 |
 | [references/domain-routes.md](references/domain-routes.md) | 概率论、统计学与机器学习理论的证明方法目录 |
@@ -79,3 +81,7 @@ git clone https://github.com/zdacongming-glitch/prove-stat-ml-probability-theore
 | Partial result | 给出已严格证明的部分和精确的未解决步骤 |
 
 这些标签用于约束论证和报告方式。最终证明仍需逐步核验；工作流检查本身不构成数学正确性的证书。
+
+## 如何比较两个版本
+
+在两个全新任务中分别加载对应版本，给予相同的[六道题和运行限制](evals/requests.txt)。作答结束后再用[评分说明](evals/scoring.md)逐题核对，分别统计证明、反例和对错误草稿的判定。

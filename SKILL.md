@@ -1,5 +1,6 @@
 ---
 name: prove-stat-ml-probability-theorems
+license: MIT
 description: Prove or refute claims in statistics, probability, and machine learning theory. Use to audit or repair a proof, close a lemma, or establish a sharp bound.
 ---
 

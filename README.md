@@ -85,3 +85,7 @@ git clone https://github.com/zdacongming-glitch/prove-stat-ml-probability-theore
 ## 如何比较两个版本
 
 在两个全新任务中分别加载对应版本，给予相同的[六道题和运行限制](evals/requests.txt)。作答结束后再用[评分说明](evals/scoring.md)逐题核对，分别统计证明、反例和对错误草稿的判定。
+
+## 许可证
+
+本项目采用 [MIT License](LICENSE)。
